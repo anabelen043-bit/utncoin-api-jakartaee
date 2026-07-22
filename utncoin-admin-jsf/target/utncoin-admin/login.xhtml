@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Mundial UTNGolCoin - Acceso Administrador</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d233a;
+            /* Patrón de cruces estilo fondo de la imagen */
+            background-image: radial-gradient(#1e3b5e 1px, transparent 1px);
+            background-size: 24px 24px;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Barra superior */
+        .navbar {
+            background-color: #047857;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+        /* Contenedor principal para centrar la tarjeta */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Tarjeta de inicio de sesión */
+        .login-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+        .trophy-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #f8fafc;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #047857;
+            outline: none;
+            background-color: #fff;
+        }
+        .btn-ingresar {
+            width: 100%;
+            background-color: #047857;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-ingresar:hover {
+            background-color: #065f46;
+        }
+        .error-messages {
+            color: #991b1b;
+            background-color: #fee2e2;
+            border: 1px solid #fecaca;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            list-style: none;
+            font-size: 13px;
+            text-align: left;
+        }
+    </style>
+</h:head>
+<h:body>
+    <!-- Barra Superior -->
+    <div class="navbar">
+        <div class="logo">⚽ Mundial UTNGolCoin</div>
+        <div class="nav-links">
+            <a href="#">Calendario</a>
+            <a href="#">Grupos</a>
+            <a href="#">Eliminatorias</a>
+            <a href="#">Predicciones</a>
+            <a href="#">Ranking</a>
+        </div>
+    </div>
+
+    <!-- Contenido Central -->
+    <div class="main-container">
+        <div class="login-card">
+            <div class="trophy-icon">🏆</div>
+            <h2>¡INICIA TU APUESTA!</h2>
+            <div class="subtitle">Ingresa tus datos para acceder a <b>Mundial UTNGolCoin</b></div>
+            
+            <h:form>
+                <h:messages styleClass="error-messages" />
+                
+                <div class="form-group">
+                    <h:outputLabel for="correo" value="Correo Electrónico" />
+                    <h:inputText id="correo" value="#{loginBean.correo}" required="true" />
+                </div>
+                
+                <div class="form-group">
+                    <h:outputLabel for="password" value="Contraseña" />
+                    <h:inputSecret id="password" value="#{loginBean.password}" required="true" />
+                </div>
+                
+                <h:commandButton value="INICIAR SESIÓN" action="#{loginBean.login}" styleClass="btn-ingresar" />
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,4 @@
+com/utn/utncoin/admin/bean/LoginBean.class
+com/utn/utncoin/admin/service/AuthClient.class
+com/utn/utncoin/admin/config/ApiConfig.class
+com/utn/utncoin/admin/dto/AuthResponseDto.class

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jboss-web>
+    <!-- Sin esto la app quedaria en /utncoin-api/api/...; con esto queda en /api/... como en la version Spring -->
+    <context-root>/</context-root>
+</jboss-web>
